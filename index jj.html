@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta — JURASSIC JJ</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;
+  --dark:#111111;
+  --panel:#1a1a1a;
+  --border:#2a2a2a;
+  --green:#39ff14;
+  --green-dim:#1a7a08;
+  --amber:#ffb700;
+  --text:#e8e8e0;
+  --muted:#888;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--black);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.5;}
+
+/* HEADER */
+header{position:relative;background:var(--dark);border-bottom:2px solid var(--green-dim);padding:2.5rem 1.5rem 2rem;text-align:center;overflow:hidden;}
+header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent);}
+.dino-emoji{font-size:3.5rem;display:block;margin-bottom:0.5rem;animation:roar 3s ease-in-out infinite;}
+@keyframes roar{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08) rotate(2deg)}}
+.brand{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,14vw,7rem);letter-spacing:0.05em;line-height:0.9;background:linear-gradient(135deg,#39ff14 0%,#a8ff00 40%,#ffb700 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.brand-sub{font-family:'Bebas Neue',sans-serif;font-size:clamp(1rem,4vw,1.8rem);letter-spacing:0.4em;color:var(--muted);margin-top:0.3rem;}
+.scan-line{display:inline-flex;align-items:center;gap:0.5rem;margin-top:1.2rem;background:#0d1f08;border:1px solid var(--green-dim);border-radius:4px;padding:0.3rem 0.9rem;font-size:0.75rem;font-weight:600;color:var(--green);letter-spacing:0.1em;text-transform:uppercase;}
+.scan-line::before{content:'●';animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;}
+nav::-webkit-scrollbar{display:none}
+.nav-inner{display:flex;min-width:max-content;padding:0 1rem;}
+.nav-tab{font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);padding:0.9rem 1.1rem;cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap;text-decoration:none;}
+.nav-tab:hover{color:var(--green)}
+.nav-tab.active{color:var(--green);border-bottom-color:var(--green)}
+
+/* MAIN */
+main{max-width:720px;margin:0 auto;padding:0 1rem 5rem;position:relative;z-index:1;}
+
+/* SECTION */
+.section{padding-top:2rem;margin-bottom:0.5rem;opacity:0;transform:translateY(20px);animation:fadeUp 0.5s ease forwards;}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+.section:nth-child(1){animation-delay:0.05s}.section:nth-child(2){animation-delay:0.1s}.section:nth-child(3){animation-delay:0.15s}.section:nth-child(4){animation-delay:0.2s}.section:nth-child(5){animation-delay:0.25s}.section:nth-child(6){animation-delay:0.3s}.section:nth-child(7){animation-delay:0.35s}.section:nth-child(8){animation-delay:0.4s}.section:nth-child(9){animation-delay:0.45s}
+.section-head{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;padding-bottom:0.8rem;border-bottom:1px solid var(--border);}
+.section-icon{font-size:1.8rem}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,5vw,2.4rem);letter-spacing:0.05em;color:var(--amber);line-height:1;}
+
+/* ITEMS */
+.items{display:flex;flex-direction:column;gap:0.6rem}
+.item{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;transition:border-color 0.2s,transform 0.15s;position:relative;overflow:hidden;}
+.item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green-dim);transition:background 0.2s;}
+.item:hover{border-color:var(--green-dim);transform:translateX(2px);}
+.item:hover::before{background:var(--green)}
+.item-left{flex:1}
+.item-name{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:0.03em;color:var(--text);text-transform:uppercase;}
+.item-desc{color:var(--muted);font-size:0.82rem;font-weight:300;margin-top:0.3rem;line-height:1.5;}
+.item-right{display:flex;flex-direction:column;align-items:flex-end;gap:0.35rem;flex-shrink:0;}
+
+/* PRICES */
+.price-block{display:flex;flex-direction:column;align-items:flex-end;gap:0.05rem;}
+.price-label{font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
+.price{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.05em;color:var(--green);line-height:1;}
+.combo-label{font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);}
+.combo{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.05em;color:var(--amber);line-height:1;}
+
+/* GRIDS */
+.bebidas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0.5rem;}
+.bebida{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:0.8rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;}
+.bebida-name{font-size:0.88rem;font-weight:500;color:var(--text)}
+.bebida-price{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;color:var(--green);white-space:nowrap;}
+
+.adiciones-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:0.5rem;}
+.adicion{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:0.7rem 0.9rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;}
+.adicion-name{font-size:0.82rem;color:var(--muted);font-weight:400;}
+.adicion-price{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--amber);white-space:nowrap;}
+
+.nota{background:#0d1a08;border:1px solid var(--green-dim);border-radius:8px;padding:1rem 1.2rem;margin-top:1.5rem;font-size:0.85rem;color:#7ab870;text-align:center;font-weight:500;letter-spacing:0.02em;}
+
+footer{text-align:center;padding:2.5rem 1.5rem;border-top:1px solid var(--border);margin-top:2rem;position:relative;z-index:1;}
+.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.1em;background:linear-gradient(135deg,#39ff14,#ffb700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+footer p{color:var(--muted);font-size:0.82rem;margin-top:0.4rem;}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="dino-emoji">🦖</span>
+  <div class="brand">JURASSIC JJ</div>
+  <div class="brand-sub">Carta de Comidas</div>
+  <div class="scan-line">Menú Digital</div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#entradas"      class="nav-tab active">🥗 Entradas</a>
+    <a href="#perros"        class="nav-tab">🌭 Perros</a>
+    <a href="#hamburguesas"  class="nav-tab">🍔 Hamburguesas</a>
+    <a href="#patacon"       class="nav-tab">🫓 Patacón</a>
+    <a href="#mazorcadas"    class="nav-tab">🌽 Mazorcadas</a>
+    <a href="#salchipapas"   class="nav-tab">🍟 Salchipapas</a>
+    <a href="#delicias"      class="nav-tab">🍗 Otras Delicias</a>
+    <a href="#bebidas"       class="nav-tab">🥤 Bebidas</a>
+    <a href="#adiciones"     class="nav-tab">➕ Adiciones</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══════════════ ENTRADAS ═══════════════ -->
+<div class="section" id="entradas">
+  <div class="section-head">
+    <span class="section-icon">🥗</span>
+    <div class="section-title">Entradas</div>
+  </div>
+  <div class="items">
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Empanadas Rex</div>
+        <div class="item-desc">4 empanadas de carne con papa, acompañadas de guacamole</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price">$15.000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Chicharrón Meteoro</div>
+        <div class="item-desc">200 g de chicharrón con guacamole y limón</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price">$20.000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Mazorcas Dino Crunch</div>
+        <div class="item-desc">Mazorcas baby con mayonesa, crema agria, queso rallado y tajín</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price">$22.000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Papas Atómicas</div>
+        <div class="item-desc">Papa artesanal, tocineta, queso mozzarella y cheddar</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price">$12.000</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════ PERROS ═══════════════ -->
+<div class="section" id="perros">
+  <div class="section-head">
+    <span class="section-icon">🌭</span>
+    <div class="section-title">Perros</div>
+  </div>
+  <div class="items">
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Rex Dog Clásic</div>
+        <div class="item-desc">Salchicha americana, queso fundido, papa ripio y huevo de codorniz</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price-label">Sola</span>
+          <span class="price">$15.000</span>
+        </div>
+        <div class="price-block">
+          <span class="combo-label">Combo</span>
+          <span class="combo">$23.000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Bronto BBQ Dog</div>
+        <div class="item-desc">Salchicha americana, queso fundido, tocineta y carne desmechada BBQ</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price-label">Sola</span>
+          <span class="price">$22.000</span>
+        </div>
+        <div class="price-block">
+          <span class="combo-label">Combo</span>
+          <span class="combo">$28.000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Raptor Fuego Dog</div>
+        <div class="item-desc">Salchicha americana, queso fundido, guacamole, jalapeños y tostacos triturados</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price-label">Sola</span>
+          <span class="price">$20.000</span>
+        </div>
+        <div class="price-block">
+          <span class="combo-label">Combo</span>
+          <span class="combo">$28.000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Titán Dog</div>
+        <div class="item-desc">Triple salchicha, queso fundido, cebolla caramelizada, maíz, carne desmechada, tocineta, papa ripio y huevos de codorniz</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price-label">Sola</span>
+          <span class="price">$28.000</span>
+        </div>
+        <div class="price-block">
+          <span class="combo-label">Combo</span>
+          <span class="combo">$34.000</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════ HAMBURGUESAS ═══════════════ -->
+<div class="section" id="hamburguesas">
+  <div class="section-head">
+    <span class="section-icon">🍔</span>
+    <div class="section-title">Hamburguesas</div>
+  </div>
+  <div class="items">
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Velociraptor Callejero</div>
+        <div class="item-desc">Carne 150 g, mozzarella, tocineta, cebolla caramelizada, lechuga, tomate, papa ripio y huevo de codorniz</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price-label">Sola</span>
+          <span class="price">$18.000</span>
+        </div>
+        <div class="price-block">
+          <span class="combo-label">Combo</span>
+          <span class="combo">$26.000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Volcán Mexicano</div>
+        <div class="item-desc">150 g de carne picante, mozzarella, guacamole, jalapeños y tostacos triturados</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price-label">Sola</span>
+          <span class="price">$19.000</span>
+        </div>
+        <div class="price-block">
+          <span class="combo-label">Combo</span>
+          <span class="combo">$28.000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Raptor Chicken</div>
+        <div class="item-desc">Pollo gratinado, salsa de champiñones, cebolla caramelizada, tocineta, lechuga y tomate en pan brioche</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price-label">Sola</span>
+          <span class="price">$19.000</span>
+        </div>
+        <div class="price-block">
+          <span class="combo-label">Combo</span>
+          <span class="combo">$28.000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Jurassic Crunch</div>
+        <div class="item-desc">Carne 150 g, mozzarella, cebolla caramelizada, lechuga, tomate, chicharrón crujiente y plátano maduro</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price-label">Sola</span>
+          <span class="price">$25.000</span>
+        </div>
+        <div class="price-block">
+          <span class="combo-label">Combo</span>
+          <span class="combo">$33.000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Doble Rex</div>
+        <div class="item-desc">Doble carne 150 g, mozzarella, cebolla caramelizada, tocineta, lechuga y tomate</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price-label">Sola</span>
+          <span class="price">$25.000</span>
+        </div>
+        <div class="price-block">
+          <span class="combo-label">Combo</span>
+          <span class="combo">$33.000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">El Meteoro</div>
+        <div class="item-desc">Doble carne, pechuga de pollo gratinada, carne desmechada, mozzarella, cebolla caramelizada, lechuga y tomate</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price-label">Sola</span>
+          <span class="price">$38.000</span>
+        </div>
+        <div class="price-block">
+          <span class="combo-label">Combo</span>
+          <span class="combo">$46.000</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════ PATACÓN ═══════════════ -->
+<div class="section" id="patacon">
+  <div class="section-head">
+    <span class="section-icon">🫓</span>
+    <div class="section-title">Patacón</div>
+  </div>
+  <div class="items">
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Patacón Era Salvaje</div>
+        <div class="item-desc">Patacón verde con carne y pollo, maíz, chicharrón, gratinado y huevos de codorniz</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price">$23.000</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════ MAZORCADAS ═══════════════ -->
+<div class="section" id="mazorcadas">
+  <div class="section-head">
+    <span class="section-icon">🌽</span>
+    <div class="section-title">Mazorcadas</div>
+  </div>
+  <div class="items">
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Mazorcada Prehistórica</div>
+        <div class="item-desc">Maíz tierno, carne o pollo desmechado, tocineta, queso fundido, papa ripio y huevos de codorniz</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price">$23.000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Mazorcada Selva Tropical</div>
+        <div class="item-desc">Maíz tierno, carne y pollo desmechado, tocineta, queso fundido, plátano maduro, chorizo, papa ripio y huevos de codorniz</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price">$27.000</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════ SALCHIPAPAS ═══════════════ -->
+<div class="section" id="salchipapas">
+  <div class="section-head">
+    <span class="section-icon">🍟</span>
+    <div class="section-title">Salchipapas</div>
+  </div>
+  <div class="items">
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Salchipapa Dino</div>
+        <div class="item-desc">Papas artesanales, doble salchicha, queso fundido y huevo de codorniz</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price">$18.000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Salchipapa Colmillo Rex</div>
+        <div class="item-desc">Papa artesanal con carne, pollo, maíz, doble salchicha, chorizo, tocineta, queso y huevo de codorniz</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price">$27.000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Salchipapa Apocalipsis Familiar</div>
+        <div class="item-desc">1 kg de papa, 4 salchichas, carne y pollo doble, maíz, chorizo, chicharrón, tocineta, queso gratinado y huevos de codorniz</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price">$70.000</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="nota">🍟 Todos los platos se pueden acompañar de <strong>papa a la francesa</strong> o <strong>papa criolla</strong></div>
+</div>
+
+<!-- ═══════════════ OTRAS DELICIAS ═══════════════ -->
+<div class="section" id="delicias">
+  <div class="section-head">
+    <span class="section-icon">🍗</span>
+    <div class="section-title">Otras Delicias</div>
+  </div>
+  <div class="items">
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Churrasco del Alfa</div>
+        <div class="item-desc">250 g de churrasco con papas y guarnición</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price">$28.000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Pechuga Jurásica Gratinada</div>
+        <div class="item-desc">Filete de pechuga con queso fundido, papas y guarnición</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price">$24.000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Dino Nuggets</div>
+        <div class="item-desc">Papas artesanales, nuggets crujientes y queso fundido</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price">$16.000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-name">Mini Rex Burger</div>
+        <div class="item-desc">Hamburguesa 120 g con queso, lechuga y tomate</div>
+      </div>
+      <div class="item-right">
+        <div class="price-block">
+          <span class="price-label">Sola</span>
+          <span class="price">$15.000</span>
+        </div>
+        <div class="price-block">
+          <span class="combo-label">Combo</span>
+          <span class="combo">$23.000</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════ BEBIDAS ═══════════════ -->
+<div class="section" id="bebidas">
+  <div class="section-head">
+    <span class="section-icon">🥤</span>
+    <div class="section-title">Bebidas</div>
+  </div>
+  <div class="bebidas-grid">
+    <div class="bebida"><span class="bebida-name">Gaseosa</span><span class="bebida-price">$5.000</span></div>
+    <div class="bebida"><span class="bebida-name">Agua con / sin gas</span><span class="bebida-price">$5.000</span></div>
+    <div class="bebida"><span class="bebida-name">Limonada Natural</span><span class="bebida-price">$6.000</span></div>
+    <div class="bebida"><span class="bebida-name">Limonada de Coco</span><span class="bebida-price">$7.000</span></div>
+    <div class="bebida"><span class="bebida-name">Limonada de Cereza</span><span class="bebida-price">$7.500</span></div>
+    <div class="bebida"><span class="bebida-name">Soda Frutos Amarillos</span><span class="bebida-price">$9.000</span></div>
+    <div class="bebida"><span class="bebida-name">Soda Frutos Rojos</span><span class="bebida-price">$9.000</span></div>
+    <div class="bebida"><span class="bebida-name">Corona</span><span class="bebida-price">$8.000</span></div>
+    <div class="bebida"><span class="bebida-name">Club Colombia</span><span class="bebida-price">$7.000</span></div>
+    <div class="bebida"><span class="bebida-name">Andina</span><span class="bebida-price">$6.000</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════ ADICIONES ═══════════════ -->
+<div class="section" id="adiciones">
+  <div class="section-head">
+    <span class="section-icon">➕</span>
+    <div class="section-title">Adiciones</div>
+  </div>
+  <div class="adiciones-grid">
+    <div class="adicion"><span class="adicion-name">Carne de hamburguesa</span><span class="adicion-price">$7.000</span></div>
+    <div class="adicion"><span class="adicion-name">Pepinillos</span><span class="adicion-price">$4.000</span></div>
+    <div class="adicion"><span class="adicion-name">Jalapeños</span><span class="adicion-price">$4.000</span></div>
+    <div class="adicion"><span class="adicion-name">Aros de cebolla</span><span class="adicion-price">$5.000</span></div>
+    <div class="adicion"><span class="adicion-name">Rodaja de piña</span><span class="adicion-price">$4.000</span></div>
+    <div class="adicion"><span class="adicion-name">Huevo frito</span><span class="adicion-price">$2.000</span></div>
+    <div class="adicion"><span class="adicion-name">Carne desmechada</span><span class="adicion-price">$5.000</span></div>
+    <div class="adicion"><span class="adicion-name">Pollo desmechado</span><span class="adicion-price">$5.000</span></div>
+    <div class="adicion"><span class="adicion-name">Plátano maduro</span><span class="adicion-price">$2.000</span></div>
+    <div class="adicion"><span class="adicion-name">Tocineta</span><span class="adicion-price">$3.000</span></div>
+    <div class="adicion"><span class="adicion-name">Queso cheddar</span><span class="adicion-price">$3.000</span></div>
+    <div class="adicion"><span class="adicion-name">Queso rayado</span><span class="adicion-price">$4.000</span></div>
+    <div class="adicion"><span class="adicion-name">Ensalada de la casa</span><span class="adicion-price">$8.000</span></div>
+    <div class="adicion"><span class="adicion-name">Champiñones</span><span class="adicion-price">$4.000</span></div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="footer-brand">🦕 JURASSIC JJ</div>
+  <p>Gracias por visitarnos · ¡Buen provecho!</p>
+</footer>
+
+<script>
+const sections = document.querySelectorAll('.section');
+const tabs = document.querySelectorAll('.nav-tab');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      tabs.forEach(t => t.classList.remove('active'));
+      const active = document.querySelector(`.nav-tab[href="#${id}"]`);
+      if (active) {
+        active.classList.add('active');
+        active.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
+      }
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
